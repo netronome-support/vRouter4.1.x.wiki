@@ -6,11 +6,31 @@
 * Agilio vRouter 4.1.x
 * Minimum number of required hosts: 3
 
-
+## Re-image all nodes
 
 * Install Ubuntu 16.04.2 (Kernel 4.4.0-62) all the nodes in the setup
 
-## On server-manager node
+## Prepare Undercloud Nodes
+* Install dependencies
+```apt-get install -y dkms python ethtool```
+
+* Install NFP-related packages
+```
+tar xvf Netronome_R4.1_build_*.tar
+cd ~/Netronome_R4.1_build_*/repo_setup/debs/
+
+dpkg -i agilio-nfp-driver-dkms_*.deb ns-agilio-vrouter-udev_4.1.*.deb agilio-nic-firmware-2.0.7-1.deb
+```
+* Configure NFP
+```
+rmmod nfp
+modprobe nfp
+/opt/netronome/libexec/write_udev_rules.sh
+cat /etc/udev/rules.d/10-netronome.udev.rules #Confirm naming rules
+update-initramfs -u
+```
+
+## Prepare server-manager node
 
 * Install server-manager
       dpkg -i contrail-server-manager-installer_4.1.0.0-8~xenial.deb
@@ -23,10 +43,17 @@ cd /opt/contrail/contrail_server_manager
 
 >**NOTE:** Installation can be followed here: ``` tail -f `find /var/log/contrail/install_logs | sort -r | head -1` ``` 
 
-* Add docker images to server-manager
+* Construct *.json configuration file
 
+Configuration example file:
+[cluster_2node.json](https://github.com/netronome-support/vRouter4.1.x/blob/master/example%20files/cluster_2node.json)
+
+>**NOTE:** Amend aforementioned *.json configuration file w/ your cluster parameters 
+
+
+* Add docker images to server-manager
 ```
-server-manager add image -f cluster_3node.json
+server-manager add image -f cluster_2node.json
 ```
 
 * Apply Netronome patches
@@ -39,9 +66,16 @@ cd ~/Netronome_R4.1_build_*
 service contrail-server-manager restart
 ```
 
+* Add undercloud machines to server-manager
+```
+server-manager add cluster -f cluster_3node.json
+server-manager add server -f cluster_3node.json
+```
+
+* Provision cluster
+```server-manager provision -F --cluster_id lizard_spock ocata```
 
 
-## On Undercloud Nodes
 
 
 ## On Controller node
