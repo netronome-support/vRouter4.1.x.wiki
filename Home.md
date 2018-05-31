@@ -1,6 +1,6 @@
 # Quick Agilio vRouter 4.1.1 Installation Guide
 
-## Pre-Requisites
+## Pre-requisites
 
 * Ubuntu 16.04.2 (Kernel 4.4.0-62)
 * Agilio vRouter 4.1.x
@@ -10,7 +10,7 @@
 
 * Install Ubuntu 16.04.2 (Kernel 4.4.0-62) all the nodes in the setup
 
-## Prepare Undercloud Nodes
+## Prepare undercloud nodes
 * Install dependencies
 ```apt-get install -y dkms python ethtool```
 
@@ -21,7 +21,7 @@ cd ~/Netronome_R4.1_build_*/repo_setup/debs/
 
 dpkg -i agilio-nfp-driver-dkms_*.deb ns-agilio-vrouter-udev_4.1.*.deb agilio-nic-firmware-2.0.7-1.deb
 ```
-* Configure NFP
+* Configure NFP netdevs
 ```
 rmmod nfp
 modprobe nfp
