@@ -33,7 +33,7 @@ update-initramfs -u
 ## Prepare server-manager node
 
 * Install server-manager
-      dpkg -i contrail-server-manager-installer_4.1.0.0-8~xenial.deb
+     ```dpkg -i contrail-server-manager-installer_4.1.0.0-8~xenial.deb```
 
 * Configure server-manager
 ```
@@ -68,29 +68,16 @@ service contrail-server-manager restart
 
 * Add undercloud machines to server-manager
 ```
-server-manager add cluster -f cluster_3node.json
-server-manager add server -f cluster_3node.json
+server-manager add cluster -f cluster_2node.json
+server-manager add server -f cluster_2node.json
 ```
 
 * Provision cluster
 ```server-manager provision -F --cluster_id lizard_spock ocata```
 
+>**NOTE:** Provisioning can be followed here: ``` tail -f /var/log/contrail-server-manager/debug.log ``` and here 
+```watch server-manager status server```
 
-
-
-## On Controller node
-
->**NOTE:** The following commands must be executed on the Controller node if not specifically stated otherwise.
-
-* Install Java
-
-      apt-get -y --force-yes --allow-unauthenticated install default-jre-headless
-
-* Download & install Contrail packages
-
-      dpkg -i contrail-install-packages_3.1.*.*_all.deb
-      /opt/contrail/contrail_packages/setup.sh
-      apt-get update
 
 
 
