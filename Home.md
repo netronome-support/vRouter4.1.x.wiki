@@ -30,6 +30,25 @@ cat /etc/udev/rules.d/10-netronome.udev.rules #Confirm naming rules
 update-initramfs -u
 ```
 
+* Configure the hosts file to contain the FQDNs and corresponding addresses of all of the nodes in the cluster
+```
+root@lizard:~# cat /etc/hosts
+127.0.0.1 localhost
+172.26.1.142 trafgen3 trafgen3.netronome.com
+172.26.1.133 lizard lizard.netronome.com
+172.26.1.134 spock spock.netronome.com
+```
+
+* Configure the NFP netdev interfaces 
+```
+root@lizard:~# cat /etc/network/interfaces
+...
+auto nfp_p0
+iface nfp_p0 inet static
+	address 40.0.0.1
+	netmask 255.255.255.0
+```
+
 ## Prepare server-manager node
 
 * Install server-manager
