@@ -30,7 +30,7 @@ cat /etc/udev/rules.d/10-netronome.udev.rules #Confirm naming rules
 update-initramfs -u
 ```
 
-* Configure the hosts file to contain the FQDNs and corresponding addresses of all of the nodes in the cluster
+* Configure the hosts file on each of the computes to contain the FQDNs and corresponding addresses of all of the nodes in the cluster
 ```
 root@lizard:~# cat /etc/hosts
 127.0.0.1 localhost
@@ -39,10 +39,10 @@ root@lizard:~# cat /etc/hosts
 172.26.1.134 spock spock.netronome.com
 ```
 
-* Configure the NFP netdev interfaces 
+* Configure the NFP netdev IPv4 addresses
 ```
 root@lizard:~# cat /etc/network/interfaces
-...
+..
 auto nfp_p0
 iface nfp_p0 inet static
 	address 40.0.0.1
