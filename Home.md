@@ -75,11 +75,12 @@ Configuration example file:
 server-manager add image -f cluster_swordfish.json
 ```
 
-* Apply Netronome patches
+* Setup Netronome repositories and update docker images
 ```
-cd ~/Netronome_R4.1_build_*
-./00_create_netronome_repo.sh ocata
-./01_patch_server_manager.sh ocata
+tar xvf Netronome_R4.1_build_*
+cd /Netronome_R4.1_build_*
+./00_setup_repos.sh ocata
+./02_update_docker.sh ocata
 
 service contrail-server-manager restart
 ```
