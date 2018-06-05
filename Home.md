@@ -34,9 +34,9 @@ update-initramfs -u
 ```
 root@lizard:~# cat /etc/hosts
 127.0.0.1 localhost
+172.26.1.147 swordfish swordfish.netronome.com
+172.26.1.141 trafgen1 trafgen1.netronome.com
 172.26.1.142 trafgen3 trafgen3.netronome.com
-172.26.1.133 lizard lizard.netronome.com
-172.26.1.134 spock spock.netronome.com
 ```
 
 * Configure the NFP netdev IPv4 addresses
@@ -64,7 +64,7 @@ cd /opt/contrail/contrail_server_manager
 
 * Construct *.json configuration file
 
-Configuration example file:
+Configuration example files:
 [cluster_swordfish.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/cluster_swordfish.json)
 
 >**NOTE:** Amend aforementioned *.json configuration file w/ your cluster parameters 
@@ -85,12 +85,18 @@ cd /Netronome_R4.1_build_*
 service contrail-server-manager restart
 ```
 
+Obtain configuration example files and amend according to your setup:
+[cluster_swordfish.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/cluster_swordfish.json)
+[server_swordfish.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/server_swordfish.json)
+[server_trafgen1.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/server_trafgen1.json)
+[server_trafgen3.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/server_trafgen3.json)
+
 * Add undercloud machines to server-manager
 ```
 server-manager add cluster -f cluster_swordfish.json
-server-manager add server -f cluster_swordfish.json
-server-manager add server -f cluster_trafgen1.json
-server-manager add server -f cluster_trafgen3.json
+server-manager add server -f server_swordfish.json
+server-manager add server -f server_trafgen1.json
+server-manager add server -f server_trafgen3.json
 ```
 
 * Provision cluster
