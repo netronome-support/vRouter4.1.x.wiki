@@ -62,9 +62,9 @@ cd /opt/contrail/contrail_server_manager
 
 >**NOTE:** Installation can be followed here: ``` tail -f `find /var/log/contrail/install_logs | sort -r | head -1` ``` 
 
-* Construct *.json configuration file
+* Construct *.json configuration file to point to docker images
 
-Configuration example files:
+Configuration example file:
 [cluster_swordfish.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/cluster_swordfish.json)
 
 >**NOTE:** Amend aforementioned *.json configuration file w/ your cluster parameters 
@@ -85,11 +85,11 @@ cd /Netronome_R4.1_build_*
 service contrail-server-manager restart
 ```
 
-Obtain configuration example files and amend according to your setup:
+* Obtain configuration example files and amend according to your setup:
 [cluster_swordfish.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/cluster_swordfish.json)
-[server_swordfish.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/server_swordfish.json)
-[server_trafgen1.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/server_trafgen1.json)
-[server_trafgen3.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/server_trafgen3.json)
+| [server_swordfish.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/server_swordfish.json)
+| [server_trafgen1.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/server_trafgen1.json)
+| [server_trafgen3.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/server_trafgen3.json)
 
 * Add undercloud machines to server-manager
 ```
