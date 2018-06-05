@@ -45,14 +45,14 @@ root@lizard:~# cat /etc/network/interfaces
 ..
 auto nfp_p0
 iface nfp_p0 inet static
-	address 40.0.0.1
+	address 50.0.0.1
 	netmask 255.255.255.0
 ```
 
 ## Prepare server-manager node
 
 * Install server-manager
-     ```dpkg -i contrail-server-manager-installer_4.1.0.0-8~xenial.deb```
+     ```dpkg -i contrail-server-manager-installer_4.1.1.0-11_ubuntu-16-04ocata_all.deb```
 
 * Configure server-manager
 ```
@@ -65,14 +65,14 @@ cd /opt/contrail/contrail_server_manager
 * Construct *.json configuration file
 
 Configuration example file:
-[cluster_2node.json](https://github.com/netronome-support/vRouter4.1.x/blob/master/example%20files/cluster_2node.json)
+[cluster_swordfish.json](https://raw.githubusercontent.com/netronome-support/vRouter4.1.x/master/example%20files/cluster_swordfish.json)
 
 >**NOTE:** Amend aforementioned *.json configuration file w/ your cluster parameters 
 
 
 * Add docker images to server-manager
 ```
-server-manager add image -f cluster_2node.json
+server-manager add image -f cluster_swordfish.json
 ```
 
 * Apply Netronome patches
@@ -87,8 +87,10 @@ service contrail-server-manager restart
 
 * Add undercloud machines to server-manager
 ```
-server-manager add cluster -f cluster_2node.json
-server-manager add server -f cluster_2node.json
+server-manager add cluster -f cluster_swordfish.json
+server-manager add server -f cluster_swordfish.json
+server-manager add server -f cluster_trafgen1.json
+server-manager add server -f cluster_trafgen3.json
 ```
 
 * Provision cluster
