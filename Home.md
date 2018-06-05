@@ -80,7 +80,6 @@ server-manager add image -f cluster_swordfish.json
 cd ~/Netronome_R4.1_build_*
 ./00_create_netronome_repo.sh ocata
 ./01_patch_server_manager.sh ocata
-./02_update_docker_images.sh ocata
 
 service contrail-server-manager restart
 ```
@@ -98,6 +97,11 @@ server-manager add server -f cluster_trafgen3.json
 
 >**NOTE:** Provisioning can be followed here: ``` tail -f /var/log/contrail-server-manager/debug.log ``` and here 
 ```watch server-manager status server```
+
+* Reboot nodes and restart vRouter-Agent 
+```
+service contrail-vrouter-agent restart
+```
 
 
 
