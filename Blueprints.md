@@ -45,7 +45,7 @@ employed to accelerate vRouter.  Item #4 will have its own blueprint,
 although this document will outline its purpose and place.  The
 following figure highlights the basics of this design.
 
-![Accelerated vRouter Architecture](./images/vr-arch.png)
+![Accelerated vRouter Architecture](https://github.com/netronome-support/vRouter4.1.x/blob/master/images/vr-arch.png)
 The goal is of this design is to allow the SmartNIC to handle most of
 the traffic forwarding on the compute node without requiring the
 SmartNIC to handle all of it.  A SmartNIC is usually able to DMA packets
@@ -108,7 +108,7 @@ interface's corresponding representative interface to the vRouter
 datapath.  The vRouter datapath would then process the packet as just
 mentioned without requiring any information or state from the SmartNIC.
 
-![First Packet in a Flow for VM-to-VM](./images/vtov-first-packet.png)
+![First Packet in a Flow for VM-to-VM](https://github.com/netronome-support/vRouter4.1.x/blob/master/images/vtov-first-packet.png)
 On receipt of the vRouter datapath's message indicating a new flow, the
 vRouter agent then determines how the vRouter datapath should handle
 packets in that flow.  This involves consulting applicable ACLs for
@@ -149,7 +149,7 @@ dataplane's normal interface abstractions for the representative
 interfaces.  The representative interfaces look like normal
 interfaces to the vRouter datapath.
 
-![Subsequent Packets in a Flow for VM-to-VM](./images/vtov-second-packet.png)
+![Subsequent Packets in a Flow for VM-to-VM](https://github.com/netronome-support/vRouter4.1.x/blob/master/images/vtov-second-packet.png)
 The subsequent packets in a flow, whether they come from the client or
 server VM would follow a much more abbreviated path.  A packet in the
 same flow would arrive on an SR-IOV interface as before.  However, the
@@ -166,7 +166,7 @@ the vRouter datapath releases it.  For our second example, therefore, we
 show packet processing for a new flow where the first packet comes in
 over the underlay network.
 
-![First Packet in a Flow for Net-to-VM](./images/ntov-first-packet.png)
+![First Packet in a Flow for Net-to-VM](https://github.com/netronome-support/vRouter4.1.x/blob/master/images/ntov-first-packet.png)
 In this case, upon packet arrival, the SmartNIC will determine that the
 packet is arriving on a tunnel that it knows about and will decapsulate
 the packet.  It will then perform a flow lookup on the inner packet
@@ -189,7 +189,7 @@ Similarly, it will decapsulate packets arriving on the physical
 interface before performing the lookups, including the flow lookup, that
 direct the packet to the destination VM.
 
-![Subsequent Packets in a Flow for Net-to-VM](./images/ntov-second-packet.png)
+![Subsequent Packets in a Flow for Net-to-VM](https://github.com/netronome-support/vRouter4.1.x/blob/master/images/ntov-second-packet.png)
 The general structure of the datapath offload API will be as follows.
 Each vRouter datpath will maintain a pointer to a single instance of a
 hardware acceleration offload data structure.  This data structure will
