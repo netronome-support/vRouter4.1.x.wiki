@@ -1,4 +1,4 @@
-Welcome to the official Netronome Agilio-vRouter4.1.x wiki!
+Welcome to the official Netronome Agilio-vRouter4.1.x wiki
 
 ## Index 
 
