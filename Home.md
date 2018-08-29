@@ -7,4 +7,6 @@ Welcome to the official Netronome Agilio-vRouter4.1.x wiki!
 
 ### Documentation
 [Blueprints](https://github.com/netronome-support/vRouter4.1.x/wiki/Blueprints)
+
+### Debugging
 [Debugging sheet](https://github.com/netronome-support/vRouter4.1.x/wiki/Debugging-sheet)
