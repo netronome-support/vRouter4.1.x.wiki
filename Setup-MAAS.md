@@ -18,9 +18,11 @@ maas login admin http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 ```
 
 4. Configure MAAS with UI:
+
 Set DNS, SSH key, DHCP, reserve IP ranges, import Ubuntu16.04 image
 
 5. Add commissioning 00-maas-01-dagilio: (it is important that this script is executed prior to 00-maas-01-lshw)
+
 http://<host_ip>:5240/MAAS/commissioning-scripts/add/
 
 6. Create tag with correct kernel command line parameters for the "agilio" compute nodes:
