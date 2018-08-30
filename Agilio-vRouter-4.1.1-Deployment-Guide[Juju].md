@@ -123,6 +123,8 @@ See the sample bundle file in the agilio-vrouter charm directory for more info.
 ## Deploy Cluster
 The accelerated contrail cluster can be deployed once the required patches are in place and the bundle file for the cluster has been created. 
 
+Look here for an example of a bundle: [Example bundle](https://github.com/netronome-support/vRouter4.1.x/blob/master/example-docker-ocata-agilio-bundle.yaml)
+
 The cluster can be deployed by using:
 - juju deploy ./bundle.yaml
 - juju attach contrail-controller contrail-controller=<path_to>/contrail-controller-ubuntu16.04-4.1.1.0-<build>.tar.gz
