@@ -5,7 +5,7 @@ This readme should enable a user to deploy a hardware accelerated contrail clust
 - [Create a local signed apt repo containing contrail, ns-agilio and patched openstack packages](#setup-local-repo)
 - [Create a MAAS node](#maas)
 - Import Xenial images to MAAS.
-- Add the local repo to the MAAS node.
+- [Add the local repo to the MAAS node](#add-local-repo-to-maas)
 - [Add agilio commissioning script, needed for consistent naming](#add-custom-commissioning-script)
 - [Change curtin script on MAAS node to install the nfp driver during deployment](#add-nfp-driver-installation-to-curtin-preseeds)
 - Commission "agilio" nodes with hwe-16.04 kernel, i.e. kernel-4.13.
