@@ -1,5 +1,5 @@
 ---
-title: Agilio SmartNIC vRouter Operational Manual
+Agilio SmartNIC vRouter Operational Manual
 ---
 ******
 **COPYRIGHT**
