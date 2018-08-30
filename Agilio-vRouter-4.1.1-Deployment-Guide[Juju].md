@@ -1,4 +1,4 @@
-#Intro
+# Intro
 This readme should enable a user to deploy a hardware accelerated contrail cluster using Agilio hardware. The sequence for some of the steps matter, and therefore the following order of operations is suggested, and it can be used as a checklist:
 
 - Create patched openstack packages.
