@@ -120,4 +120,4 @@ The cluster can be deployed by using:
 - juju attach contrail-analyticsdb contrail-analyticsdb=<path_to>/contrail-analyticsdb-ubuntu16.04-4.1.1.0-<build>.tar.gz
 
 ## Create VMs
-See .docs/Agilio-vrouter-readme.md for more information on creating accelerated VMs.
+See ["How to create an accelerated VM"](https://github.com/netronome-support/vRouter4.1.x/wiki/How-to-create-an-accelerated-VM) for more information on creating accelerated VMs.
