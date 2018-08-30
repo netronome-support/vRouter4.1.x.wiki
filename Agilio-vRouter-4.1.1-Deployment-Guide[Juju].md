@@ -56,7 +56,7 @@ The nodes can be added with MAAS-GUI or the cli. Ubuntu-16.04 (Xenial) is the on
 
 ## Juju
 ### Add a juju controller
-Add a maas cloud to juju and bootstrap the controller. For more information see: ./docs/Juju-readme.md
+Add a maas cloud to juju and bootstrap the controller. For more information see: ["Bootstrap Juju Controller"](https://github.com/netronome-support/vRouter4.1.x/wiki/Bootstrap-Juju-Controller)
 
 ### contrail-agent charm
 Changes have been committed to the contrail-charms repo to accommodate the plugin of an external vrouter datapath.
