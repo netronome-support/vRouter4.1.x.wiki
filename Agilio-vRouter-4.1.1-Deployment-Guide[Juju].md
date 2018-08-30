@@ -31,12 +31,12 @@ The patched-openstack-packages directory will contain the patched packages, thes
 
 
 ## Setup Local Repo
-A local apt repo is required to host the contrail, ns-agilio and patched openstack packages. For more information on setting up the local repo see ./docs/Local-repo-readme.md.
+A local apt repo is required to host the contrail, ns-agilio and patched openstack packages. For more information on setting up the local repo see [Set a local repository](https://github.com/netronome-support/vRouter4.1.x/wiki/Setup-a-local-repository)
 
 ## Maas
 ### Setup a maas node
 A maas cloud is used for the juju deployment, the knowledge to setup a maas node is therefore required to do a juju deployment of agilio-vrouter.
-For more information refer to ./docs/MAAS-readme.md
+For more information refer to [Setup MAAS](https://github.com/netronome-support/vRouter4.1.x/wiki/Setup-MAAS)
 
 ### Add custom commissioning script
 The commissioning script 00-maas-01-dagilio needs to be added to the MAAS node, this script should be executed before 00-maas-01-lshw as this script renames the nfp interfaces correctly.
@@ -56,9 +56,15 @@ The nodes can be added with MAAS-GUI or the cli. Ubuntu-16.04 (Xenial) is the on
 
 ## Juju
 ### Add a juju controller
-Add a maas cloud to juju and bootstrap the controller. For more information see: ["Bootstrap Juju Controller"](https://github.com/netronome-support/vRouter4.1.x/wiki/Bootstrap-Juju-Controller)
+Add a maas cloud to juju and bootstrap the controller. For more information see [Bootstrap Juju Controller](https://github.com/netronome-support/vRouter4.1.x/wiki/Bootstrap-Juju-Controller)
 
-### contrail-agent charm
+## Juju charms
+
+## contrail charm
+Pull contrail charm
+```git clone https://github.com/Juniper/contrail-charms```
+
+## contrail-agent charm
 Changes have been committed to the contrail-charms repo to accommodate the plugin of an external vrouter datapath.
 The following config options should be added to enable the offloaded datapath:
 - physical-interface: nfp_p0 or <bond name>
@@ -66,7 +72,7 @@ The following config options should be added to enable the offloaded datapath:
 
 NB: agilio-vrouter only supports bonding modes: 802.3ad(mode 4) and Balance XOR(mode 2), with xmit_hash_policy of layer3+4
 
-### charm-nova-compute
+## charm-nova-compute
 The nova-compute charm should be patched to allow the generation of the pci-whitelist for Agilio vrouter, the patch is submitted for openstack review, which should be pulled to allow successful deployment.
 To pull run:
 git clone https://git.openstack.org/openstack/charm-nova-compute
@@ -81,23 +87,23 @@ The nova-compute charm should be deployed with the following config options for 
 
 Remember to point your the nova-compute charm to the local version of nova-compute charm.
 
-### Add extra source and keys to nova-cloud-controller and neutron-api charms
+## Add extra source and keys to nova-cloud-controller and neutron-api charms
 The patched openstack packages need to be installed in the nova-cloud-controller and neutron-api containers. If the user have a local mirror of cloud-archive:ocata repo, then the patched packages can be added to the mirror.
 
 The nova-cloud-controller and neutron-api charms need to be patched to accommodate an extra package source for cases where the user do not have a local mirror:
 
 This can be done by cloning the nova-cc and neutron-api charm repos and patching them:
 
-#### For Neutron-api
+### For Neutron-api
 - https://github.com/openstack/charm-neutron-api
 - patch -p1 -d charm-neutron-api < <path-to>/Netronome_R4.1.2_build_<build_nr>_Juju/openstack-charm-patches/0001-Multi-repos-neutron-api.patch
 
-#### For Nova-cloud-controller
+### For Nova-cloud-controller
 - https://github.com/openstack/charm-nova-cloud-controller
 - patch -p1 -d charm-nova-cloud-controller < <path-to>/Netronome_R4.1.2_build_<build_nr>_Juju/openstack-charm-patches/0001-Multi-repo-nova_cc.patch
 
 
-### agilio-vrouter charm
+## agilio-vrouter charm
 
 The following kernel command line options are required by agilio-vrouter, The hugepages for the virtio-forwarder and iommu enablement for the SR-IOV passthrough. This should be done in MAAS by adding a tag with the required kernel options using the following command:
 
