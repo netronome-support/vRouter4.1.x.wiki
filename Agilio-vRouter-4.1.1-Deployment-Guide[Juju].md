@@ -6,8 +6,8 @@ This readme should enable a user to deploy a hardware accelerated contrail clust
 - [Create a MAAS node](#maas)
 - Import Xenial images to MAAS.
 - Add the local repo to the MAAS node.
-- Add agilio commissioning script, needed for consistent naming.
-- Change curtin script on MAAS node to install the nfp driver during deployment.
+- [Add agilio commissioning script, needed for consistent naming](#add-custom-commissioning-script)
+- [Change curtin script on MAAS node to install the nfp driver during deployment](#add-nfp-driver-installation-to-curtin-preseeds)
 - Commission "agilio" nodes with hwe-16.04 kernel, i.e. kernel-4.13.
 - Set the minimum deployment kernel on the nodes to ga-16.04, i.e. kernel-4.4.
 - [Bootstrap the juju controller node](#add-a-juju-controller)
@@ -45,7 +45,7 @@ This script creates udev rules to rename the agilio interfaces to nfp_pX.
 The script is in <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/Maas-Commissioning-script/00-maas-01-dagilio and can be uploaded by using the MAAS-GUI:
 - http://localhost:5240/MAAS/commissioning-scripts/add/
 
-## Add nfp driver installation to curtin preseeds
+### Add nfp driver installation to curtin preseeds
 The Ubuntu-16.04-ga(kernel-4.4) does not have the nfp driver and it therefore needs to be installed by using the curtin preseeds script. The following line should be added to the late_commands in /etc/maas/preseeds/curtin_userdata:
 - netronome_01_driver_add_target: curtin in-target -- bash -c '[[ "$(lspci -Dnnd 19ee:4000)" ]] && apt-get install --quiet --assume-yes agilio-nfp-driver-dkms agilio-nic-firmware || true'
 
