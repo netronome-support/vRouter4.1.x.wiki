@@ -1,21 +1,21 @@
 ## Intro
 This readme should enable a user to deploy a hardware accelerated contrail cluster using Agilio hardware. The sequence for some of the steps matter, and therefore the following order of operations is suggested, and it can be used as a checklist:
 
-- [Create patched openstack packages](https://github.com/netronome-support/vRouter4.1.x/wiki/Agilio-vRouter-4.1.1-Deployment-Guide%5BJuju%5D#patch-openstack-packages)
+- [Create patched openstack packages](#patch-openstack-packages)
 - [Create a local signed apt repo containing contrail, ns-agilio and patched openstack packages](#setup-local-repo)
-- Create a MAAS node.
+- [Create a MAAS node](#maas)
 - Import Xenial images to MAAS.
 - Add the local repo to the MAAS node.
 - Add agilio commissioning script, needed for consistent naming.
 - Change curtin script on MAAS node to install the nfp driver during deployment.
 - Commission "agilio" nodes with hwe-16.04 kernel, i.e. kernel-4.13.
 - Set the minimum deployment kernel on the nodes to ga-16.04, i.e. kernel-4.4.
-- Bootstrap the juju controller node.
-- Download/clone the required charms.
+- [Bootstrap the juju controller node](#add-a-juju-controller)
+- [Download/clone the required charms](#juju-charms)
 - Create MAAS tag with the necessary kernel cmdline options.
 - Assign the MAAS tag to the "agilio" compute nodes.
 - Create bundle file for the cluster.
-- Deploy cluster.
+- [Deploy cluster](#deploy-cluster)
 - Create ports for VM plugin: vnic_type=direct (for SRIOV) and vnic_type=virtioforwarder (for virtio-forwarder).
 - Create flavor with huge page meta data for virtio-forwarder VMs.
 - Spawn VM with created ports.
