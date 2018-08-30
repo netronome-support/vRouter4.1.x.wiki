@@ -31,7 +31,7 @@ The patched-openstack-packages directory will contain the patched packages, thes
 
 
 ## Setup Local Repo
-A local apt repo is required to host the contrail, ns-agilio and patched openstack packages. For more information on setting up the local repo see [Set a local repository](https://github.com/netronome-support/vRouter4.1.x/wiki/Setup-a-local-repository)
+A local apt repo is required to host the contrail, ns-agilio and patched openstack packages. For more information on setting up the local repo see [Setup a local repository](https://github.com/netronome-support/vRouter4.1.x/wiki/Setup-a-local-repository)
 
 ## Maas
 ### Setup a maas node
