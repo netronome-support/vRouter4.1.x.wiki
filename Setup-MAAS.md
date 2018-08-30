@@ -26,4 +26,5 @@ maas login admin http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 * http://<host_ip>:5240/MAAS/commissioning-scripts/add/
 
 6. Create tag with correct kernel command line parameters for the "agilio" compute nodes:
+
 ```maas <profile_name> tags create name='<tag_name>' comment='<a_comment>' kernel_opts='intel_iommu=on iommu=pt default_hugepagesz=2M hugepagesz=2M hugepages=<nr_hugepages>'```
