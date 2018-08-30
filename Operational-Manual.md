@@ -59,15 +59,6 @@ SPECIFIED BY NETRONOME.
 
 ******
 
-# Revision History
-
-|Date        |Revision |Author    |Description                           |
-|------------|:-------:|----------|--------------------------------------|
-| 2016-12-13 |   0.1   |C.Telfer  |Initial commit of the document        |
-| 2016-12-21 |   1.0   |T.Gol     |More details added to various sections|
-| 2017-02-07 |   1.1   |J.Hickman |Updated troubleshoot section          |
-| 2017-03-10 |   1.2   |J.Hickman |Updated nfp counters section          |
-
 # Introduction
 
 The Netronome Agilio Accelerated vRouter (AVR) implementation
