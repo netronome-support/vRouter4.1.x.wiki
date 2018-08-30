@@ -5,9 +5,10 @@ This readme should enable a user to deploy a hardware accelerated contrail clust
 - [Create a local signed apt repo containing contrail, ns-agilio and patched openstack packages](#setup-local-repo)
 - [Create a MAAS node](#maas)
 - Import Xenial images to MAAS.
-- [Add the local repo to the MAAS node](#add-local-repo-to-maas)
 - [Add agilio commissioning script, needed for consistent naming](#add-custom-commissioning-script)
 - [Change curtin script on MAAS node to install the nfp driver during deployment](#add-nfp-driver-installation-to-curtin-preseeds)
+- [Add the local repo to the MAAS node](#add-local-repo-to-maas)
+- [Add nodes to MAAS](#add-nodes-to-the-maas-environment)
 - Commission "agilio" nodes with hwe-16.04 kernel, i.e. kernel-4.13.
 - Set the minimum deployment kernel on the nodes to ga-16.04, i.e. kernel-4.4.
 - [Bootstrap the juju controller node](#add-a-juju-controller)
@@ -38,10 +39,6 @@ A local apt repo is required to host the contrail, ns-agilio and patched opensta
 A maas cloud is used for the juju deployment, the knowledge to setup a maas node is therefore required to do a juju deployment of agilio-vrouter.
 For more information refer to [Setup MAAS](https://github.com/netronome-support/vRouter4.1.x/wiki/Setup-MAAS)
 
-### Add local repo to MAAS
-Navigate to http://<host_ip>:5240/MAAS/#/settings/repositories and add the repository created in a previous section
-
-
 ### Add custom commissioning script
 The commissioning script 00-maas-01-dagilio needs to be added to the MAAS node, this script should be executed before 00-maas-01-lshw as this script renames the nfp interfaces correctly.
 This script creates udev rules to rename the agilio interfaces to nfp_pX.
@@ -53,10 +50,17 @@ The script is in <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/Maas-Commissio
 The Ubuntu-16.04-ga(kernel-4.4) does not have the nfp driver and it therefore needs to be installed by using the curtin preseeds script. The following line should be added to the late_commands in /etc/maas/preseeds/curtin_userdata:
 - netronome_01_driver_add_target: curtin in-target -- bash -c '[[ "$(lspci -Dnnd 19ee:4000)" ]] && apt-get install --quiet --assume-yes agilio-nfp-driver-dkms agilio-nic-firmware || true'
 
+#### Add local repo to MAAS
 The agilio-nfp-driver-dkms and agilio-nic-firmware packages needs to be in the local apt repo and the repo needs to be added on the maas node, i.e. under http://localhost:5240/MAAS/#/settings/repositories add a repository and enable it.
 
 ### Add nodes to the maas environment
 The nodes can be added with MAAS-GUI or the cli. Ubuntu-16.04 (Xenial) is the only OS supported by agilio-vrouter deployed with Juju. The Xenial images should therefore be imported to MAAS.
+
+### Create accelerate-compute kernel-parameter tags
+The following kernel command line options are required by agilio-vrouter, The hugepages for the virtio-forwarder and iommu enablement for the SR-IOV passthrough. This should be done in MAAS by adding a tag with the required kernel options using the following command:
+
+```maas <profile_name> tags create name='<tag_name>' comment='<a_comment>' kernel_opts='intel_iommu=on iommu=pt default_hugepagesz=2M hugepagesz=2M hugepages=<nr_hugepages>'```
+
 
 ## Juju
 ### Add a juju controller
@@ -108,10 +112,6 @@ This can be done by cloning the nova-cc and neutron-api charm repos and patching
 
 
 ### agilio-vrouter charm
-
-The following kernel command line options are required by agilio-vrouter, The hugepages for the virtio-forwarder and iommu enablement for the SR-IOV passthrough. This should be done in MAAS by adding a tag with the required kernel options using the following command:
-
-- maas <profile_name> tags create name='<tag_name>' comment='<a_comment>' kernel_opts='intel_iommu=on iommu=pt default_hugepagesz=2M hugepagesz=2M hugepages=<nr_hugepages>'
 
 The virtioforwarder cpu coremask can be set using the "virtioforwarder-coremask" config option.
 - virtioforwarder-coremask: "<core mask>"
