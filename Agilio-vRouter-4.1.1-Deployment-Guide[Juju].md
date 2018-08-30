@@ -34,9 +34,13 @@ The patched-openstack-packages directory will contain the patched packages, thes
 A local apt repo is required to host the contrail, ns-agilio and patched openstack packages. For more information on setting up the local repo see [Setup a local repository](https://github.com/netronome-support/vRouter4.1.x/wiki/Setup-a-local-repository)
 
 ## Maas
-### Setup a maas node
+### Setup a MAAS node
 A maas cloud is used for the juju deployment, the knowledge to setup a maas node is therefore required to do a juju deployment of agilio-vrouter.
 For more information refer to [Setup MAAS](https://github.com/netronome-support/vRouter4.1.x/wiki/Setup-MAAS)
+
+### Add local repo to MAAS
+Navigate to http://<host_ip>:5240/MAAS/#/settings/repositories and add the repository created in a previous section
+
 
 ### Add custom commissioning script
 The commissioning script 00-maas-01-dagilio needs to be added to the MAAS node, this script should be executed before 00-maas-01-lshw as this script renames the nfp interfaces correctly.
