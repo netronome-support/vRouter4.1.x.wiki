@@ -1,15 +1,5 @@
 ---
 title: Agilio SmartNIC vRouter Operational Manual
-author: Proprietary and Confidential
-date: 2017-02-28
-toc: yes
-toc-depth: 2
-header-includes:
-    - \usepackage{fancyhdr}
-    - \pagestyle{fancy}
-    - \fancyhead[C]{DRAFT}
-    - \fancyfoot[L]{Â© 2016-2017 Netronome Systems, Inc.}
-    - \fancyfoot[R]{Proprietary and Confidential}
 ---
 ******
 **COPYRIGHT**
