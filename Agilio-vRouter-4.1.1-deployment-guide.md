@@ -1,0 +1,123 @@
+#Intro
+This readme should enable a user to deploy a hardware accelerated contrail cluster using Agilio hardware. The sequence for some of the steps matter, and therefore the following order of operations is suggested, and it can be used as a checklist:
+
+- Create patched openstack packages.
+- Create a local signed apt repo containing contrail, ns-agilio and patched openstack packages.
+- Create a MAAS node.
+- Import Xenial images to MAAS.
+- Add the local repo to the MAAS node.
+- Add agilio commissioning script, needed for consistent naming.
+- Change curtin script on MAAS node to install the nfp driver during deployment.
+- Commission "agilio" nodes with hwe-16.04 kernel, i.e. kernel-4.13.
+- Set the minimum deployment kernel on the nodes to ga-16.04, i.e. kernel-4.4.
+- Bootstrap the juju controller node.
+- Download/clone the required charms.
+- Create MAAS tag with the necessary kernel cmdline options.
+- Assign the MAAS tag to the "agilio" compute nodes.
+- Create bundle file for the cluster.
+- Deploy cluster.
+- Create ports for VM plugin: vnic_type=direct (for SRIOV) and vnic_type=virtioforwarder (for virtio-forwarder).
+- Create flavor with huge page meta data for virtio-forwarder VMs.
+- Spawn VM with created ports.
+
+#Patch Openstack Packages
+Agilio-vrouter requires the virtio-forwarder vnic_type to be present in the openstack components. The code changes are not currently upstreamed, and the touched packages need to be patched. 
+
+Two docker containerised build systems are provided to build the patched packages, the packages can be created by running:
+- cd <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/debs/package_builder
+- ./create-opentack-packages.sh
+
+The patched-openstack-packages directory will contain the patched packages, these can be added to the local repo. 
+
+
+#Setup Local Repo
+A local apt repo is required to host the contrail, ns-agilio and patched openstack packages. For more information on setting up the local repo see ./docs/Local-repo-readme.md.
+
+#Maas
+##Setup a maas node
+A maas cloud is used for the juju deployment, the knowledge to setup a maas node is therefore required to do a juju deployment of agilio-vrouter.
+For more information refer to ./docs/MAAS-readme.md
+
+##Add custom commissioning script
+The commissioning script 00-maas-01-dagilio needs to be added to the MAAS node, this script should be executed before 00-maas-01-lshw as this script renames the nfp interfaces correctly.
+This script creates udev rules to rename the agilio interfaces to nfp_pX.
+
+The script is in <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/Maas-Commissioning-script/00-maas-01-dagilio and can be uploaded by using the MAAS-GUI:
+- http://localhost:5240/MAAS/commissioning-scripts/add/
+
+#Add nfp driver installation to curtin preseeds
+The Ubuntu-16.04-ga(kernel-4.4) does not have the nfp driver and it therefore needs to be installed by using the curtin preseeds script. The following line should be added to the late_commands in /etc/maas/preseeds/curtin_userdata:
+- netronome_01_driver_add_target: curtin in-target -- bash -c '[[ "$(lspci -Dnnd 19ee:4000)" ]] && apt-get install --quiet --assume-yes agilio-nfp-driver-dkms agilio-nic-firmware || true'
+
+The agilio-nfp-driver-dkms and agilio-nic-firmware packages needs to be in the local apt repo and the repo needs to be added on the maas node, i.e. under http://localhost:5240/MAAS/#/settings/repositories add a repository and enable it.
+
+##Add nodes to the maas environment
+The nodes can be added with MAAS-GUI or the cli. Ubuntu-16.04 (Xenial) is the only OS supported by agilio-vrouter deployed with Juju. The Xenial images should therefore be imported to MAAS.
+
+#Juju
+##Add a juju controller
+Add a maas cloud to juju and bootstrap the controller. For more information see: ./docs/Juju-readme.md
+
+##contrail-agent charm
+Changes have been committed to the contrail-charms repo to accommodate the plugin of an external vrouter datapath.
+The following config options should be added to enable the offloaded datapath:
+- physical-interface: nfp_p0 or <bond name>
+- wait-for-external-plugin: True
+
+NB: agilio-vrouter only supports bonding modes: 802.3ad(mode 4) and Balance XOR(mode 2), with xmit_hash_policy of layer3+4
+
+##charm-nova-compute
+The nova-compute charm should be patched to allow the generation of the pci-whitelist for Agilio vrouter, the patch is submitted for openstack review, which should be pulled to allow successful deployment.
+To pull run:
+git clone https://git.openstack.org/openstack/charm-nova-compute
+git pull https://git.openstack.org/openstack/charm-nova-compute refs/changes/76/594076/1
+
+Alternatively the nova-compute charm can be manually patched with ./openstack-charm-patches/0001-agilio-vrouter-pci-passthrough-whitelist-generator-nova-compute.patch
+
+The nova-compute charm should be deployed with the following config options for agilio-vrouter:
+- ksm: "0"
+- hugepages: "<nr_hugepages>" #number of hugepages specified for virtio-forwarder
+- pci-passthrough-whitelist: "scan-agilio"
+
+Remember to point your the nova-compute charm to the local version of nova-compute charm.
+
+##Add extra source and keys to nova-cloud-controller and neutron-api charms
+The patched openstack packages need to be installed in the nova-cloud-controller and neutron-api containers. If the user have a local mirror of cloud-archive:ocata repo, then the patched packages can be added to the mirror.
+
+The nova-cloud-controller and neutron-api charms need to be patched to accommodate an extra package source for cases where the user do not have a local mirror:
+
+This can be done by cloning the nova-cc and neutron-api charm repos and patching them:
+
+###For Neutron-api
+- https://github.com/openstack/charm-neutron-api
+- patch -p1 -d charm-neutron-api < <path-to>/Netronome_R4.1.2_build_<build_nr>_Juju/openstack-charm-patches/0001-Multi-repos-neutron-api.patch
+
+###For Nova-cloud-controller
+- https://github.com/openstack/charm-nova-cloud-controller
+- patch -p1 -d charm-nova-cloud-controller < <path-to>/Netronome_R4.1.2_build_<build_nr>_Juju/openstack-charm-patches/0001-Multi-repo-nova_cc.patch
+
+
+##agilio-vrouter charm
+
+The following kernel command line options are required by agilio-vrouter, The hugepages for the virtio-forwarder and iommu enablement for the SR-IOV passthrough. This should be done in MAAS by adding a tag with the required kernel options using the following command:
+
+- maas <profile_name> tags create name='<tag_name>' comment='<a_comment>' kernel_opts='intel_iommu=on iommu=pt default_hugepagesz=2M hugepagesz=2M hugepages=<nr_hugepages>'
+
+The virtioforwarder cpu coremask can be set using the "virtioforwarder-coremask" config option.
+- virtioforwarder-coremask: "<core mask>"
+
+Relations should be added between agilio-vrouter and nova-compute, (agilio-vrouter is a subordinate charm to nova-compute) as well as agilio-vrouter and contrail-agent, (remember to set wait-for-external-plugin = True).
+
+See the sample bundle file in the agilio-vrouter charm directory for more info.
+
+#Deploy Cluster
+The accelerated contrail cluster can be deployed once the required patches are in place and the bundle file for the cluster has been created. 
+
+The cluster can be deployed by using:
+- juju deploy ./bundle.yaml
+- juju attach contrail-controller contrail-controller=<path_to>/contrail-controller-ubuntu16.04-4.1.1.0-<build>.tar.gz
+- juju attach contrail-analytics contrail-analytics=<path_to>/contrail-analytics-ubuntu16.04-4.1.1.0-<build>.tar.gz
+- juju attach contrail-analyticsdb contrail-analyticsdb=<path_to>/contrail-analyticsdb-ubuntu16.04-4.1.1.0-<build>.tar.gz
+
+#Create VMs
+See .docs/Agilio-vrouter-readme.md for more information on creating accelerated VMs.
