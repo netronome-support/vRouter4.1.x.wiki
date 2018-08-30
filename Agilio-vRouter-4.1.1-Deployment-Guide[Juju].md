@@ -1,7 +1,7 @@
 ## Intro
 This readme should enable a user to deploy a hardware accelerated contrail cluster using Agilio hardware. The sequence for some of the steps matter, and therefore the following order of operations is suggested, and it can be used as a checklist:
 
-- Create patched openstack packages.
+- [Create patched openstack packages](https://github.com/netronome-support/vRouter4.1.x/wiki/Agilio-vRouter-4.1.1-Deployment-Guide%5BJuju%5D#patch-openstack-packages)
 - Create a local signed apt repo containing contrail, ns-agilio and patched openstack packages.
 - Create a MAAS node.
 - Import Xenial images to MAAS.
