@@ -4,12 +4,12 @@ This node will host a local repository that contains the required contrail and A
 
 
 1. Untar contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz (get this from support site) and get contrail-dockers:
-```# tar -xvf contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz
+# tar -xvf contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz
 # tar -xvf contrail-networking-docker_4.1.1.0-<build>_xenial.tgz
-# tar -xvf contrail-docker-images_4.1.1.0-<build>.tgz```
+# tar -xvf contrail-docker-images_4.1.1.0-<build>.tgz
 
 2. Setup local repo:
-```# apt install -y gnupg dpkg-sig rng-tools reprepro
+# apt install -y gnupg dpkg-sig rng-tools reprepro
 # gpg --gen-key
 # gpg --armor --output packages.linux-admins.key --export
 # apt-get install apache2
@@ -46,16 +46,16 @@ Description: Contrail 4.1 Repository
 SignWith: yes
 DebOverride: override.xenial
 DscOverride: override.xenial
-EOF```
+EOF
  
-- #cat <<EOF > options
-- verbose
-- ask-passphrase
-- basedir /var/www/html/ubuntu
-- EOF
+# cat <<EOF > options
+verbose
+ask-passphrase
+basedir /var/www/html/ubuntu
+EOF
  
-- #touch override.xenial
+# touch override.xenial
  
-- #cd /var/www/html/ubuntu
-- #reprepro --ask-passphrase -Vb . includedeb xenial /var/www/html/*.deb
+# cd /var/www/html/ubuntu
+# reprepro --ask-passphrase -Vb . includedeb xenial /var/www/html/*.deb
 
