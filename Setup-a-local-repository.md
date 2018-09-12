@@ -4,11 +4,14 @@ This node will host a local repository that contains the required contrail and A
 
 
 1. Untar contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz (get this from support site) and get contrail-dockers:
+```
 # tar -xvf contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz
 # tar -xvf contrail-networking-docker_4.1.1.0-<build>_xenial.tgz
 # tar -xvf contrail-docker-images_4.1.1.0-<build>.tgz
+```
 
 2. Setup local repo:
+```
 # apt install -y gnupg dpkg-sig rng-tools reprepro
 # gpg --gen-key
 # gpg --armor --output packages.linux-admins.key --export
@@ -59,3 +62,4 @@ EOF
 # cd /var/www/html/ubuntu
 # reprepro --ask-passphrase -Vb . includedeb xenial /var/www/html/*.deb
 
+```
