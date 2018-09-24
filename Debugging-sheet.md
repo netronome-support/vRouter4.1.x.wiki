@@ -11,3 +11,7 @@
 * Reset NFP counters
 
 ```/opt/netronome/libextc/nfp-vr-syscntrs.sh -c```
+
+* View Virtio-forwarder stats
+
+```/usr/libexec/virtio-forwarder/virtioforwarder_stats.py```
