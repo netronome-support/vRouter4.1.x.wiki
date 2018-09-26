@@ -14,7 +14,8 @@
 
 * Configure virtioforwarder CPU mask
 
-```grep MASK /etc/default/virtioforwarder
+```
+grep MASK /etc/default/virtioforwarder
 VIRTIOFWD_CPU_MASK=2,3
 ```
 
