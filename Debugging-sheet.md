@@ -12,7 +12,17 @@
 
 ```/opt/netronome/libexec/nfp-vr-syscntrs.sh -c```
 
-* View Virtio-forwarder stats
+* Configure virtioforwarder CPU mask
+
+```grep MASK /etc/default/virtioforwarder
+VIRTIOFWD_CPU_MASK=2,3
+```
+
+* View virtio-forwarder process
+
+``` ps aux | grep virtio-forwarder```
+
+* View virtio-forwarder stats
 
 ```/usr/libexec/virtio-forwarder/virtioforwarder_stats.py```
 
