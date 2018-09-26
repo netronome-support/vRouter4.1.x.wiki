@@ -10,7 +10,9 @@
 
 * Reset NFP counters
 
-```/opt/netronome/libexec/nfp-vr-syscntrs.sh -c```
+```
+/opt/netronome/libexec/nfp-vr-syscntrs.sh -c
+```
 
 * Configure virtioforwarder CPU mask
 
