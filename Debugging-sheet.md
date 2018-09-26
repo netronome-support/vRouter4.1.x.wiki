@@ -2,11 +2,15 @@
 
 * View offloaded entries
 
-```cat /sys/kernel/debug/nfp_vrouter/flowtable```
+```
+cat /sys/kernel/debug/nfp_vrouter/flowtable
+```
 
 * View NFP counters
 
-```watch -d /opt/netronome/libexec/nfp-vr-syscntrs.sh -z```
+```
+watch -d /opt/netronome/libexec/nfp-vr-syscntrs.sh -z
+```
 
 * Reset NFP counters
 
@@ -23,17 +27,25 @@ VIRTIOFWD_CPU_MASK=2,3
 
 * View virtio-forwarder process
 
-``` ps aux | grep virtio-forwarder```
+```
+ps aux | grep virtio-forwarder
+```
 
 * View virtio-forwarder stats
 
-```/usr/libexec/virtio-forwarder/virtioforwarder_stats.py```
+```
+/usr/libexec/virtio-forwarder/virtioforwarder_stats.py
+```
 
 * View existing flash
 
-```dmesg | grep BSP```
+```
+dmesg | grep BSP
+```
 OR
-```/opt/netronome/bin/nfp-hwinfo | grep bsp.version```
+```
+/opt/netronome/bin/nfp-hwinfo | grep bsp.version
+```
 
 * Upgrade flash
 
