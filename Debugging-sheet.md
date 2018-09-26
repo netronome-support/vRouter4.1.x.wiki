@@ -6,7 +6,7 @@
 
 * View NFP counters
 
-```watch -d /opt/netronome/libextc/nfp-vr-syscntrs.sh -z```
+```watch -d /opt/netronome/libexec/nfp-vr-syscntrs.sh -z```
 
 * Reset NFP counters
 
