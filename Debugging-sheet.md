@@ -34,7 +34,7 @@ ps aux | grep virtio-forwarder
 * View virtio-forwarder stats
 
 ```
-/usr/libexec/virtio-forwarder/virtioforwarder_stats.py
+/usr/lib/virtio-forwarder/virtioforwarder_stats.py
 ```
 
 * View existing flash
