@@ -2,7 +2,7 @@
 
 ```
 dmesg | grep BSP
-#OR
+# OR
 /opt/netronome/bin/nfp-hwinfo | grep bsp.version
 ```
 
@@ -18,6 +18,8 @@ Ubuntu
 ## update repository lists
 # apt-get update
 
+## install BSP
+# apt-get install nfp-bsp-6000-b0
 
 CentOS/RHEL
 
@@ -27,6 +29,9 @@ CentOS/RHEL
 name=netronome
 baseurl=https://rpm.netronome.com/repos/centos
 EOF
+
+## install BSP
+# yum install nfp-bsp-6000-b0
 ```
 
 ### Use BSP to upgrade firmware
