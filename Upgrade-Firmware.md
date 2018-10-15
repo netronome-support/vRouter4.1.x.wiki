@@ -12,8 +12,8 @@ or
 ## Upgrade flash
 
 ### Install BSP package
+* Ubuntu
 ```
-Ubuntu
 ## add netronome's repository
 # echo "deb https://deb.netronome.com/apt stable main" > /etc/apt/sources.list.d/netronome.list
 
@@ -22,9 +22,9 @@ Ubuntu
 
 ## install BSP
 # apt-get install nfp-bsp-6000-b0
-
-CentOS/RHEL
-
+```
+* CentOS/RHEL
+```
 ## add netronome's repository
 # cat << 'EOF' > /etc/yum.repos.d/netronome.repo
 [netronome]
