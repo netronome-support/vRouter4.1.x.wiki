@@ -2,7 +2,9 @@
 
 ```
 # dmesg | grep BSP
-## OR
+```
+OR
+```
 # /opt/netronome/bin/nfp-hwinfo | grep bsp.version
 ```
 
