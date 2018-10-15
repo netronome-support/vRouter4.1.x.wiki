@@ -1,9 +1,9 @@
 ## View existing flash
 
 ```
-dmesg | grep BSP
-# OR
-/opt/netronome/bin/nfp-hwinfo | grep bsp.version
+# dmesg | grep BSP
+## OR
+# /opt/netronome/bin/nfp-hwinfo | grep bsp.version
 ```
 
 
