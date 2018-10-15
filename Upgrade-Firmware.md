@@ -1,4 +1,4 @@
-* View existing flash
+## View existing flash
 
 ```
 dmesg | grep BSP
@@ -6,7 +6,30 @@ dmesg | grep BSP
 /opt/netronome/bin/nfp-hwinfo | grep bsp.version
 ```
 
-* Upgrade flash
+
+## Upgrade flash
+
+### Install BSP package
+```
+Ubuntu
+## add netronome's repository
+# echo "deb https://deb.netronome.com/apt stable main" > /etc/apt/sources.list.d/netronome.list
+
+## update repository lists
+# apt-get update
+
+
+CentOS/RHEL
+
+## add netronome's repository
+# cat << 'EOF' > /etc/yum.repos.d/netronome.repo
+[netronome]
+name=netronome
+baseurl=https://rpm.netronome.com/repos/centos
+EOF
+```
+
+### Use BSP to upgrade firmware
 
 ```
 ## enable cpp access
