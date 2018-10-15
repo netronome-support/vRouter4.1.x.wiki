@@ -9,7 +9,7 @@ or
 ```
 
 
-## Upgrade flash
+## Flash NFP
 
 ### Install BSP package
 * Ubuntu
