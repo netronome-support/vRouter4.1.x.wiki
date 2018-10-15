@@ -14,6 +14,9 @@ or
 ### Install BSP package
 * Ubuntu
 ```
+## Download and import the public key
+# curl -fsSL https://deb.netronome.com/gpg/NetronomePublic.key | sudo apt-key add
+
 ## add netronome's repository
 # echo "deb https://deb.netronome.com/apt stable main" > /etc/apt/sources.list.d/netronome.list
 
@@ -25,6 +28,12 @@ or
 ```
 * CentOS/RHEL
 ```
+## Download the public key
+# wget https://rpm.netronome.com/gpg/NetronomePublic.key
+
+## Import the public key
+# rpm --import NetronomePublic.key
+
 ## add netronome's repository
 # cat << 'EOF' > /etc/yum.repos.d/netronome.repo
 [netronome]
