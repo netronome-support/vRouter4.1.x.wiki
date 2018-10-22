@@ -1,6 +1,13 @@
 ## Intro
-This readme should enable a user to deploy a hardware accelerated contrail cluster using Agilio hardware. The sequence for some of the steps matter, and therefore the following order of operations is suggested, and it can be used as a checklist:
+This guide outlines the Juju-based deployment procedure of a hardware accelerated contrail cluster using Agilio hardware. 
 
+## Minimum Requirements
+1x MAAS server
+1x Juju controller
+1x Accelerated controller
+1x Accelerated compute
+
+## Deployment Steps
 - [Create patched openstack packages](#patch-openstack-packages)
 - [Create a local signed apt repo containing contrail, ns-agilio and patched openstack packages](#setup-local-repo)
 - [Create a MAAS node](#maas)
