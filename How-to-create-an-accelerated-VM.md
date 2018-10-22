@@ -1,5 +1,3 @@
-#Starting Accelerated VMs
-
 ### Creating a Port
 In order to create a port configured with an offloaded VNIC type, the Neutron vnic_type attribute in the port profile can be specified. The Contrail Web UI can also be used:
 
