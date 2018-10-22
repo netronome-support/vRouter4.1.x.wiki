@@ -2,13 +2,10 @@
 This guide outlines the Juju-based deployment procedure of a hardware accelerated contrail cluster using Agilio hardware. 
 
 ## Minimum Requirements
-1x MAAS server
-
-1x Juju controller
-
-1x Accelerated controller
-
-1x Accelerated compute
+- 1x MAAS server
+- 1x Juju controller
+- 1x Accelerated controller
+- 1x Accelerated compute
 
 ## Deployment Steps
 - [Create patched openstack packages](#patch-openstack-packages)
