@@ -3,8 +3,11 @@ This guide outlines the Juju-based deployment procedure of a hardware accelerate
 
 ## Minimum Requirements
 1x MAAS server
+
 1x Juju controller
+
 1x Accelerated controller
+
 1x Accelerated compute
 
 ## Deployment Steps
