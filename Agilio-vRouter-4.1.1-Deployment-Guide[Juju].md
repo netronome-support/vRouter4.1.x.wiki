@@ -90,8 +90,10 @@ NB: agilio-vrouter only supports bonding modes: 802.3ad(mode 4) and Balance XOR(
 ### charm-nova-compute
 The nova-compute charm should be patched to allow the generation of the pci-whitelist for Agilio vrouter, the patch is submitted for openstack review, which should be pulled to allow successful deployment.
 To pull run:
+```
 git clone https://git.openstack.org/openstack/charm-nova-compute
 git pull https://git.openstack.org/openstack/charm-nova-compute refs/changes/76/594076/1
+```
 
 Alternatively the nova-compute charm can be manually patched with ./openstack-charm-patches/0001-agilio-vrouter-pci-passthrough-whitelist-generator-nova-compute.patch
 
@@ -110,18 +112,21 @@ The nova-cloud-controller and neutron-api charms need to be patched to accommoda
 This can be done by cloning the nova-cc and neutron-api charm repos and patching them:
 
 #### For Neutron-api
-- https://github.com/openstack/charm-neutron-api
-- patch -p1 -d charm-neutron-api < <path-to>/Netronome_R4.1.2_build_<build_nr>_Juju/openstack-charm-patches/0001-Multi-repos-neutron-api.patch
+```
+git clone https://github.com/openstack/charm-neutron-api
+patch -p1 -d charm-neutron-api < <path-to>/Netronome_R4.1.2_build_<build_nr>_Juju/openstack-charm-patches/0001-Multi-repos-neutron-api.patch
+```
 
 #### For Nova-cloud-controller
-- https://github.com/openstack/charm-nova-cloud-controller
-- patch -p1 -d charm-nova-cloud-controller < <path-to>/Netronome_R4.1.2_build_<build_nr>_Juju/openstack-charm-patches/0001-Multi-repo-nova_cc.patch
-
+```
+git clone https://github.com/openstack/charm-nova-cloud-controller
+patch -p1 -d charm-nova-cloud-controller < <path-to>/Netronome_R4.1.2_build_<build_nr>_Juju/openstack-charm-patches/0001-Multi-repo-nova_cc.patch
+```
 
 ### agilio-vrouter charm
 
 The virtioforwarder cpu coremask can be set using the "virtioforwarder-coremask" config option.
-- virtioforwarder-coremask: "<core mask>"
+```- virtioforwarder-coremask: "<core mask>"```
 
 Relations should be added between agilio-vrouter and nova-compute, (agilio-vrouter is a subordinate charm to nova-compute) as well as agilio-vrouter and contrail-agent, (remember to set wait-for-external-plugin = True).
 
