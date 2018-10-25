@@ -123,7 +123,7 @@ The script is in <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/Maas-Commissio
 The Ubuntu-16.04-ga(kernel-4.4) does not have the nfp driver and it therefore needs to be installed by using the curtin preseeds script. The following line should be added to the late_commands in /etc/maas/preseeds/curtin_userdata:
 - netronome_01_driver_add_target: curtin in-target -- bash -c '[[ "$(lspci -Dnnd 19ee:4000)" ]] && apt-get install --quiet --assume-yes agilio-nfp-driver-dkms agilio-nic-firmware || true'
 
-#### Add local repo to MAAS
+### Add local repo to MAAS
 The agilio-nfp-driver-dkms and agilio-nic-firmware packages needs to be in the local apt repo and the repo needs to be added on the maas node, i.e. under http://localhost:5240/MAAS/#/settings/repositories add a repository and enable it.
 
 ### Add nodes to the maas environment
