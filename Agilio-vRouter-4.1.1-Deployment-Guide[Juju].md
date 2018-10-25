@@ -10,7 +10,7 @@ This guide outlines the Juju-based deployment procedure of a hardware accelerate
 
 **Can be run inside a VM for simplicity*
 
-# Deployment Step Index
+# Deployment Steps
 1. [Setup Local Repo](https://github.com/netronome-support/vRouter4.1.x/wiki/Agilio-vRouter-4.1.1-Deployment-Guide%5BJuju%5D#1-setup-local-repo)
 2. [Setup and Configure MAAS](https://github.com/netronome-support/vRouter4.1.x/wiki/Agilio-vRouter-4.1.1-Deployment-Guide%5BJuju%5D#2-setup-and-configure-maas)
 3. [Setup and Configure Juju](https://github.com/netronome-support/vRouter4.1.x/wiki/Agilio-vRouter-4.1.1-Deployment-Guide%5BJuju%5D#3-setup-and-configure-juju)
