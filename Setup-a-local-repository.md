@@ -10,7 +10,16 @@ This node will host a local repository that contains the required contrail and A
 # tar -xvf contrail-docker-images_4.1.1.0-<build>.tgz
 ```
 
-2. Setup local repo:
+2. Patch Openstack Packages
+Agilio-vrouter requires the virtio-forwarder vnic_type to be present in the openstack components. The code changes are not currently upstreamed, and the touched packages need to be patched. 
+
+Two docker containerised build systems are provided to build the patched packages, the packages can be created by running:
+- cd <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/debs/package_builder
+- ./create-openstack-packages.sh
+
+The patched-openstack-packages directory will contain the patched packages, these can be added to the local repo. 
+
+3. Setup local repo:
 ```
 # apt install -y gnupg dpkg-sig rng-tools reprepro
 # gpg --gen-key
@@ -29,12 +38,8 @@ This node will host a local repository that contains the required contrail and A
 # tar -xvf Netronome_R4.1.2_build_<build_nr>_Juju.tar
 # cp Netronome_R4.1.2_build_<build_nr>_Juju/debs/netronome-debs/*.deb .
 
-## Add patched openstack packages in /var/www/html
-# cd Netronome_R4.1.2_build_<build_nr>_Juju/debs/package_builder
-# ./create-opentack-packages.sh
-# cd /var/www/html/
+## Add patched openstack packages created in step 2 to /var/www/html
 # cp Netronome_R4.1.2_build_<build_nr>_Juju/debs/package_builder/patched-openstack-packages/*.deb .
-# rm -r Netronome_R4.1.2_build_<build_nr>_Juju
  
 # mkdir -p ubuntu/conf
 # cd ubuntu/conf
