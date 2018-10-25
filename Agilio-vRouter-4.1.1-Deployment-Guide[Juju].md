@@ -1,4 +1,4 @@
-## Intro
+# Intro
 This guide outlines the Juju-based deployment procedure of a hardware accelerated contrail cluster using Agilio hardware. 
 
 ## Minimum Requirements
@@ -10,7 +10,7 @@ This guide outlines the Juju-based deployment procedure of a hardware accelerate
 
 *Can be run inside a VM for simplicity
 
-## Deployment Step Index
+# Deployment Step Index
 1. Setup Local Repo
 2. Setup and Configure MAAS
 3. Setup and Configure Juju
