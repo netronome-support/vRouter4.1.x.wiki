@@ -101,7 +101,7 @@ EOF
 ```
 
 # 2) Setup and Configure MAAS
-### Setup a MAAS node
+### 1. Setup a MAAS node
 A maas cloud is used for the juju deployment, the knowledge to setup a maas node is therefore required to do a juju deployment of agilio-vrouter.
 The MAAS node can be a VM on the same network as the machines that will be provisioned for the Contrail cluster
 
@@ -120,30 +120,16 @@ maas-region apikey --username=admin > maas.admin.key
 maas login admin http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 ```
 
-4. Configure MAAS with UI:
+### 2. Configure MAAS
+
+1. Configure MAAS with UI:
 
 * Import Ubuntu16.04 image from *Images* tab
 * Navigate to *Subnets* tab and create two separate subnets(mgmt and underlay)
 * Enable DHCP on the networks
 
-5. Add commissioning 00-maas-01-dagilio: (it is important that this script is executed prior to 00-maas-01-lshw)
-
-* http://<host_ip>:5240/MAAS/commissioning-scripts/add/
-
-6. Create tag with correct kernel command line parameters for the "agilio" compute nodes:
-
-```maas <profile_name> tags create name='<tag_name>' comment='<a_comment>' kernel_opts='intel_iommu=on iommu=pt default_hugepagesz=2M hugepagesz=2M hugepages=<nr_hugepages>'```
-
-
-
-- [Add agilio commissioning script, needed for consistent naming](#add-custom-commissioning-script)
-- [Change curtin script on MAAS node to install the nfp driver during deployment](#add-nfp-driver-installation-to-curtin-preseeds)
-- [Add the local repo to the MAAS node](#add-local-repo-to-maas)
-
-
-
 ### Add custom commissioning script
-The commissioning script 00-maas-01-dagilio needs to be added to the MAAS node, this script should be executed before 00-maas-01-lshw as this script renames the nfp interfaces correctly.
+The commissioning script *00-maas-01-dagilio* needs to be added to the MAAS node, this script should be executed before 00-maas-01-lshw as this script renames the nfp interfaces correctly.
 This script creates udev rules to rename the agilio interfaces to nfp_pX.
 
 The script is in <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/Maas-Commissioning-script/00-maas-01-dagilio and can be uploaded by using the MAAS-GUI:
@@ -163,7 +149,6 @@ The nodes can be added with MAAS-GUI or the cli. Ubuntu-16.04 (Xenial) is the on
 The following kernel command line options are required by agilio-vrouter, The hugepages for the virtio-forwarder and iommu enablement for the SR-IOV passthrough. This should be done in MAAS by adding a tag with the required kernel options using the following command:
 
 ```maas <profile_name> tags create name='<tag_name>' comment='<a_comment>' kernel_opts='intel_iommu=on iommu=pt default_hugepagesz=2M hugepagesz=2M hugepages=<nr_hugepages>'```
-
 
 # 3) Setup and Configure Juju
 ## 3.1) Add a juju controller
