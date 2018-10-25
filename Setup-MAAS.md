@@ -19,7 +19,7 @@ maas login admin http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 
 4. Configure MAAS with UI:
 
-* Import Ubuntu16.04 image
+* Import Ubuntu16.04 image from *Images* tab
 * Navigate to *Subnets* tab and create two separate subnets(mgmt and underlay)
 * Enable DHCP on the networks
 
@@ -30,3 +30,10 @@ maas login admin http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 6. Create tag with correct kernel command line parameters for the "agilio" compute nodes:
 
 ```maas <profile_name> tags create name='<tag_name>' comment='<a_comment>' kernel_opts='intel_iommu=on iommu=pt default_hugepagesz=2M hugepagesz=2M hugepages=<nr_hugepages>'```
+
+
+
+- [Add agilio commissioning script, needed for consistent naming](#add-custom-commissioning-script)
+- [Change curtin script on MAAS node to install the nfp driver during deployment](#add-nfp-driver-installation-to-curtin-preseeds)
+- [Add the local repo to the MAAS node](#add-local-repo-to-maas)
+
