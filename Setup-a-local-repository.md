@@ -3,11 +3,10 @@
 This node will host a local repository that contains the required contrail and Agilio packages.
 
 
-## 1. Untar contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz (get this from support site) and get contrail-dockers:
+## 1. Extract packages from the *contrail-networking-docker* archive:
 ```
 # tar -xvf contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz
 # tar -xvf contrail-networking-docker_4.1.1.0-<build>_xenial.tgz
-# tar -xvf contrail-docker-images_4.1.1.0-<build>.tgz
 ```
 
 ## 2. Patch Openstack Packages
