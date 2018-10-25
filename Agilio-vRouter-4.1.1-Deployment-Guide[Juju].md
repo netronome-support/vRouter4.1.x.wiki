@@ -11,13 +11,8 @@ This guide outlines the Juju-based deployment procedure of a hardware accelerate
 *Can be run inside a VM for simplicity
 
 ## Deployment Steps
-- [Create patched openstack packages](#patch-openstack-packages)
 - [Create a local signed apt repo containing contrail, ns-agilio and patched openstack packages](#setup-local-repo)
 - [Create a MAAS node](#maas)
-- Import Xenial images to MAAS.
-- [Add agilio commissioning script, needed for consistent naming](#add-custom-commissioning-script)
-- [Change curtin script on MAAS node to install the nfp driver during deployment](#add-nfp-driver-installation-to-curtin-preseeds)
-- [Add the local repo to the MAAS node](#add-local-repo-to-maas)
 - [Add nodes to MAAS](#add-nodes-to-the-maas-environment)
 - Commission "agilio" nodes with hwe-16.04 kernel, i.e. kernel-4.13.
 - Set the minimum deployment kernel on the nodes to ga-16.04, i.e. kernel-4.4.
