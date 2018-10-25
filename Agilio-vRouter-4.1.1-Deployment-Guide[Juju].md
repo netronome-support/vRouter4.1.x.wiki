@@ -120,7 +120,7 @@ Relations should be added between agilio-vrouter and nova-compute, (agilio-vrout
 
 See the sample bundle file in the agilio-vrouter charm directory for more info.
 
-## Deploy Cluster
+# 4) Deploy Cluster
 The accelerated contrail cluster can be deployed once the required patches are in place and the bundle file for the cluster has been created. 
 
 Look here for an example of a bundle: [Example bundle](https://github.com/netronome-support/vRouter4.1.x/blob/master/example-docker-ocata-agilio-bundle.yaml)
@@ -131,5 +131,5 @@ The cluster can be deployed by using:
 - juju attach contrail-analytics contrail-analytics=<path_to>/contrail-analytics-ubuntu16.04-4.1.1.0-<build>.tar.gz
 - juju attach contrail-analyticsdb contrail-analyticsdb=<path_to>/contrail-analyticsdb-ubuntu16.04-4.1.1.0-<build>.tar.gz
 
-## Create VMs
+# 5) Create VMs
 See ["How to create an accelerated VM"](https://github.com/netronome-support/vRouter4.1.x/wiki/How-to-create-an-accelerated-VM) for more information on creating accelerated VMs.
