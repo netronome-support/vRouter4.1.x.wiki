@@ -11,7 +11,7 @@ Two docker containerised build systems are provided to build the patched package
 
 The patched-openstack-packages directory will contain the patched packages, these can be added to the local repo. 
 
-## 2. Move packages to repo directory:
+## 2. Move all packages to the repo directory
 ```
 ##Find the contrail-networking-docker archive in contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz(Available on the support site)
 
