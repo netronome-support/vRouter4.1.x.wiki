@@ -3,14 +3,14 @@
 This node will host a local repository that contains the required contrail and Agilio packages.
 
 
-1. Untar contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz (get this from support site) and get contrail-dockers:
+## 1. Untar contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz (get this from support site) and get contrail-dockers:
 ```
 # tar -xvf contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz
 # tar -xvf contrail-networking-docker_4.1.1.0-<build>_xenial.tgz
 # tar -xvf contrail-docker-images_4.1.1.0-<build>.tgz
 ```
 
-2. Patch Openstack Packages
+## 2. Patch Openstack Packages
 Agilio-vrouter requires the virtio-forwarder vnic_type to be present in the openstack components. The code changes are not currently upstreamed, and the touched packages need to be patched. 
 
 Two docker containerised build systems are provided to build the patched packages, the packages can be created by running:
@@ -19,7 +19,7 @@ Two docker containerised build systems are provided to build the patched package
 
 The patched-openstack-packages directory will contain the patched packages, these can be added to the local repo. 
 
-3. Setup local repo:
+## 3. Setup local repo:
 ```
 # apt install -y gnupg dpkg-sig rng-tools reprepro
 # gpg --gen-key
