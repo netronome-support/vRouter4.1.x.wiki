@@ -115,7 +115,9 @@ maas login admin http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 The commissioning script *00-maas-01-dagilio* needs to be added to the MAAS node, this script should be executed before 00-maas-01-lshw as this script renames the nfp interfaces correctly.
 This script creates udev rules to rename the agilio interfaces to nfp_pX.
 
-The script is in <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/Maas-Commissioning-script/00-maas-01-dagilio and can be uploaded by using the MAAS-GUI:
+The script can be found at <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/Maas-Commissioning-script/00-maas-01-dagilio and [here](https://github.com/netronome-support/vRouter4.1.x/blob/master/00-maas-01-dagilio)
+
+Uploaded by using the MAAS-GUI:
 - http://localhost:5240/MAAS/commissioning-scripts/add/
 
 ### Add nfp driver installation to curtin preseeds
