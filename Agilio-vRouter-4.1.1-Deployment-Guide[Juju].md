@@ -8,7 +8,7 @@ This guide outlines the Juju-based deployment procedure of a hardware accelerate
 - 1x Accelerated controller
 - 1x Accelerated compute equipped with Agilio SmartNIC
 
-*Can be run inside a VM for simplicity
+**Can be run inside a VM for simplicity*
 
 # Deployment Step Index
 1. [Setup Local Repo](https://github.com/netronome-support/vRouter4.1.x/wiki/Agilio-vRouter-4.1.1-Deployment-Guide%5BJuju%5D#1-setup-local-repo)
