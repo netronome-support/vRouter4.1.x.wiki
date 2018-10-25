@@ -26,10 +26,10 @@ This guide outlines the Juju-based deployment procedure of a hardware accelerate
 - Create flavor with huge page meta data for virtio-forwarder VMs.
 - Spawn VM with created ports.
 
-## 1) Setup Local Repo
+# 1) Setup Local Repo
 A local apt repo is required to host the contrail, ns-agilio and patched openstack packages. For more information on setting up the local repo see [Setup a local repository](https://github.com/netronome-support/vRouter4.1.x/wiki/Setup-a-local-repository)
 
-## Maas
+# 2) Setup and Configure MAAS
 ### Setup a MAAS node
 A maas cloud is used for the juju deployment, the knowledge to setup a maas node is therefore required to do a juju deployment of agilio-vrouter.
 For more information refer to [Setup MAAS](https://github.com/netronome-support/vRouter4.1.x/wiki/Setup-MAAS)
