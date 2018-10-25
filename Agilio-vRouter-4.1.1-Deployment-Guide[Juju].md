@@ -51,10 +51,9 @@ The patched-openstack-packages directory will contain the patched packages, thes
 
 ### 3. Create repo
 ```
-# apt install -y gnupg dpkg-sig rng-tools reprepro
+# apt install -y gnupg dpkg-sig rng-tools reprepro apache2
 # gpg --gen-key
 # gpg --armor --output packages.linux-admins.key --export
-# apt-get install apache2
 
 # mkdir -p ubuntu/conf
 # cd ubuntu/conf
