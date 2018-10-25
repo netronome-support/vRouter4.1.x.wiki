@@ -120,6 +120,11 @@ The script can be found at <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/Maas
 Uploaded by using the MAAS-GUI:
 - http://localhost:5240/MAAS/commissioning-scripts/add/
 
+
+### Commission Agilio machines
+- Navigate to MAAS settings and specify the commissioning kernel as hwe-16.04 kernel
+- Commission the machines with the Agilio *00-maas-01-dagilio* script selected
+
 ### Add nfp driver installation to curtin preseeds
 The Ubuntu-16.04-ga(kernel-4.4) does not have the nfp driver and it therefore needs to be installed by using the curtin preseeds script. The following line should be added to the late_commands in /etc/maas/preseeds/curtin_userdata:
 - netronome_01_driver_add_target: curtin in-target -- bash -c '[[ "$(lspci -Dnnd 19ee:4000)" ]] && apt-get install --quiet --assume-yes agilio-nfp-driver-dkms agilio-nic-firmware || true'
@@ -131,15 +136,14 @@ The agilio-nfp-driver-dkms and agilio-nic-firmware packages needs to be in the l
 The nodes can be added with MAAS-GUI or the cli. Ubuntu-16.04 (Xenial) is the only OS supported by agilio-vrouter deployed with Juju. The Xenial images should therefore be imported to MAAS.
 
 ### Create accelerate-compute kernel-parameter tags
-The following kernel command line options are required by agilio-vrouter, The hugepages for the virtio-forwarder and iommu enablement for the SR-IOV passthrough. This should be done in MAAS by adding a tag with the required kernel options using the following command:
+- The following kernel command line options are required by agilio-vrouter, The hugepages for the virtio-forwarder and iommu enablement for the SR-IOV passthrough. This should be done in MAAS by adding a tag with the required kernel options using the following command:
 
 ```maas <profile_name> tags create name='<tag_name>' comment='<a_comment>' kernel_opts='intel_iommu=on iommu=pt default_hugepagesz=2M hugepagesz=2M hugepages=<nr_hugepages>'```
 
-### Commission "agilio" nodes with hwe-16.04 kernel
+- Navigate to the "Agilio" nodes on the MAAS GUI and assign the created tag
 
-### Set the minimum deployment kernel on the nodes to ga-16.04
-
-### Assign the MAAS tag to the "agilio" compute nodes
+### Specify vRouter deployment kernel
+Agilio vRouter 4.1.2 requires kernel GA-16.04 to deploy, navigate to the Agilio nodes in the MAAS GUI and configure the deployment kernel per node to GA.
 
 # 3) Setup and Configure Juju
 ## 3.1) Bootstrap juju controller
