@@ -36,7 +36,7 @@ This guide outlines the Juju-based deployment procedure of a hardware accelerate
 # 1) Setup Local Repo
 A local apt repo is required to host the contrail, ns-agilio and patched openstack packages.
 
-## 1. Patch Openstack Packages
+### 1. Patch Openstack Packages
 Agilio-vrouter requires the virtio-forwarder vnic_type to be present in the openstack components. The code changes are not currently upstreamed, and the touched packages need to be patched. 
 
 Two docker containerised build systems are provided to build the patched packages, the packages can be created by running:
@@ -45,7 +45,7 @@ Two docker containerised build systems are provided to build the patched package
 
 The patched-openstack-packages directory will contain the patched packages, these can be added to the local repo. 
 
-## 2. Move all packages to the repo directory
+### 2. Move all packages to the repo directory
 ```
 ##Find the contrail-networking-docker archive in contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz(Available on the support site)
 
@@ -65,7 +65,7 @@ The patched-openstack-packages directory will contain the patched packages, thes
 # cp Netronome_R4.1.2_build_<build_nr>_Juju/debs/package_builder/patched-openstack-packages/*.deb .
 ```
 
-## 3. Create repo
+### 3. Create repo
 ```
 # apt install -y gnupg dpkg-sig rng-tools reprepro
 # gpg --gen-key
