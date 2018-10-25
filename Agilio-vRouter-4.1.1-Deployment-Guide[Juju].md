@@ -222,13 +222,25 @@ The accelerated contrail cluster can be deployed once the required patches are i
 
 ### 1) Create a bundle file for the cluster:
 
-Look here for an example of a bundle: [Example bundle](https://github.com/netronome-support/vRouter4.1.x/blob/master/example-docker-ocata-agilio-bundle.yaml)
+Grab the example bundle here: [Example bundle](https://github.com/netronome-support/vRouter4.1.x/blob/master/example-docker-ocata-agilio-bundle.yaml)
+
+Modify the parameters in the bundle as required to fit your environment e.g.
+- PGP/GPG Keys
+- local repo IP
+- control-network IP
+- physical-interface
+
+### 2) Deploy the cluster
 
 The cluster can be deployed by using:
 - juju deploy ./bundle.yaml
 - juju attach contrail-controller contrail-controller=<path_to>/contrail-controller-ubuntu16.04-4.1.1.0-<build>.tar.gz
 - juju attach contrail-analytics contrail-analytics=<path_to>/contrail-analytics-ubuntu16.04-4.1.1.0-<build>.tar.gz
 - juju attach contrail-analyticsdb contrail-analyticsdb=<path_to>/contrail-analyticsdb-ubuntu16.04-4.1.1.0-<build>.tar.gz
+
+### 3) View deployment status
+
+```juju status```
 
 # 5) Create VMs
 
