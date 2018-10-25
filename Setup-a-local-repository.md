@@ -13,7 +13,7 @@ The patched-openstack-packages directory will contain the patched packages, thes
 
 ## 2. Move packages to repo directory:
 ```
-##Find the contrail-networking-docker archive in contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz(Found on the support site)
+##Find the contrail-networking-docker archive in contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz(Available on the support site)
 
 ## Extract Contrail packages in /var/www/html
 # mv contrail-networking-docker_4.1.1.0-<build>_xenial.tgz /var/www/html/.
