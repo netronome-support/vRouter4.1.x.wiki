@@ -17,22 +17,6 @@ This guide outlines the Juju-based deployment procedure of a hardware accelerate
 4. [Deploy Cluster](https://github.com/netronome-support/vRouter4.1.x/wiki/Agilio-vRouter-4.1.1-Deployment-Guide%5BJuju%5D#4-deploy-cluster)
 5. [Create VMs](https://github.com/netronome-support/vRouter4.1.x/wiki/Agilio-vRouter-4.1.1-Deployment-Guide%5BJuju%5D#5-create-vms)
 
-
-- [Create a local signed apt repo containing contrail, ns-agilio and patched openstack packages](#setup-local-repo)
-- [Create a MAAS node](#maas)
-- [Add nodes to MAAS](#add-nodes-to-the-maas-environment)
-- Commission "agilio" nodes with hwe-16.04 kernel, i.e. kernel-4.13.
-- Set the minimum deployment kernel on the nodes to ga-16.04, i.e. kernel-4.4.
-- [Bootstrap the juju controller node](#add-a-juju-controller)
-- [Download/clone the required charms](#juju-charms)
-- Create MAAS tag with the necessary kernel cmdline options.
-- Assign the MAAS tag to the "agilio" compute nodes.
-- Create bundle file for the cluster.
-- [Deploy cluster](#deploy-cluster)
-- Create ports for VM plugin: vnic_type=direct (for SRIOV) and vnic_type=virtioforwarder (for virtio-forwarder).
-- Create flavor with huge page meta data for virtio-forwarder VMs.
-- Spawn VM with created ports.
-
 # 1) Setup Local Repo
 A local apt repo is required to host the contrail, ns-agilio and patched openstack packages.
 
@@ -47,7 +31,7 @@ The patched-openstack-packages directory will contain the patched packages, thes
 
 ### 2. Move all packages to the repo directory
 ```
-##Find the contrail-networking-docker archive in contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz(Available on the support site)
+## Find the contrail-networking-docker archive in contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz(Available on the support site)
 
 ## Extract Contrail packages in /var/www/html
 # mv contrail-networking-docker_4.1.1.0-<build>_xenial.tgz /var/www/html/.
@@ -150,6 +134,12 @@ The following kernel command line options are required by agilio-vrouter, The hu
 
 ```maas <profile_name> tags create name='<tag_name>' comment='<a_comment>' kernel_opts='intel_iommu=on iommu=pt default_hugepagesz=2M hugepagesz=2M hugepages=<nr_hugepages>'```
 
+### Commission "agilio" nodes with hwe-16.04 kernel
+
+### Set the minimum deployment kernel on the nodes to ga-16.04
+
+### Assign the MAAS tag to the "agilio" compute nodes
+
 # 3) Setup and Configure Juju
 ## 3.1) Bootstrap juju controller
 
@@ -224,6 +214,8 @@ See the sample bundle file in the agilio-vrouter charm directory for more info.
 
 # 4) Deploy Cluster
 The accelerated contrail cluster can be deployed once the required patches are in place and the bundle file for the cluster has been created. 
+
+### 1) Create a bundle file for the cluster:
 
 Look here for an example of a bundle: [Example bundle](https://github.com/netronome-support/vRouter4.1.x/blob/master/example-docker-ocata-agilio-bundle.yaml)
 
