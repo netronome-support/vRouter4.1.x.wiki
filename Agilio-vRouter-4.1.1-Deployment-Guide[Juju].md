@@ -57,11 +57,11 @@ The following kernel command line options are required by agilio-vrouter, The hu
 ```maas <profile_name> tags create name='<tag_name>' comment='<a_comment>' kernel_opts='intel_iommu=on iommu=pt default_hugepagesz=2M hugepagesz=2M hugepages=<nr_hugepages>'```
 
 
-## Juju
-### Add a juju controller
+# 3) Setup and Configure Juju
+## 3.1) Add a juju controller
 Add a maas cloud to juju and bootstrap the controller. For more information see [Bootstrap Juju Controller](https://github.com/netronome-support/vRouter4.1.x/wiki/Bootstrap-Juju-Controller)
 
-## Juju charms
+## 3.2) Juju charms
 
 ### contrail charm
 Pull contrail charm
