@@ -31,17 +31,7 @@ This guide outlines the Juju-based deployment procedure of a hardware accelerate
 - Create flavor with huge page meta data for virtio-forwarder VMs.
 - Spawn VM with created ports.
 
-## Patch Openstack Packages
-Agilio-vrouter requires the virtio-forwarder vnic_type to be present in the openstack components. The code changes are not currently upstreamed, and the touched packages need to be patched. 
-
-Two docker containerised build systems are provided to build the patched packages, the packages can be created by running:
-- cd <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/debs/package_builder
-- ./create-opentack-packages.sh
-
-The patched-openstack-packages directory will contain the patched packages, these can be added to the local repo. 
-
-
-## Setup Local Repo
+## 1) Setup Local Repo
 A local apt repo is required to host the contrail, ns-agilio and patched openstack packages. For more information on setting up the local repo see [Setup a local repository](https://github.com/netronome-support/vRouter4.1.x/wiki/Setup-a-local-repository)
 
 ## Maas
