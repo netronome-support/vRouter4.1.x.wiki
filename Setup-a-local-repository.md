@@ -33,7 +33,7 @@ The patched-openstack-packages directory will contain the patched packages, thes
 # for i in $(ls *.tgz); do tar -xzf $i; rm $i; done
 
 ## Add Netronome packages in /var/www/html
-#cd /var/www/html/
+# cd /var/www/html/
 # tar -xvf Netronome_R4.1.2_build_<build_nr>_Juju.tar
 # cp Netronome_R4.1.2_build_<build_nr>_Juju/debs/netronome-debs/*.deb .
 
