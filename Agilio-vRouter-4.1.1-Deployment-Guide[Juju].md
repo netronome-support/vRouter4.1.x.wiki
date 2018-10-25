@@ -11,11 +11,11 @@ This guide outlines the Juju-based deployment procedure of a hardware accelerate
 *Can be run inside a VM for simplicity
 
 ## Deployment Step Index
-### 1) Setup Local Repo
-### 2) Setup and Configure MAAS
-### 3) Setup and Configure Juju
-### 4) Deploy Cluster
-### 5) Create VMs
+1. Setup Local Repo
+2. Setup and Configure MAAS
+3. Setup and Configure Juju
+4. Deploy Cluster
+5. Create VMs
 
 
 - [Create a local signed apt repo containing contrail, ns-agilio and patched openstack packages](#setup-local-repo)
