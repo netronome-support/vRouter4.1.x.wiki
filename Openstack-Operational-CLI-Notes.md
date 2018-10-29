@@ -1,5 +1,11 @@
 * Create a flavor
-```openstack flavor create --ram 8192 --disk 8 --vcpus 5 $FLAVOR```
+```
+openstack flavor create --ram 8192 --disk 8 --vcpus 5 $FLAVOR
+# add backing memory for virtio-forwarder support
+openstack flavor set --property hw:mem_page_size=2048 $FLAVOR
+OR
+openstack flavor set --property hw:mem_page_size=1048576 $FLAVOR
+```
 
 * Import an image
 ```openstack image create --file $IMAGE_LOCATION --disk-format qcow2 --container-format bare --public $IMAGE```
