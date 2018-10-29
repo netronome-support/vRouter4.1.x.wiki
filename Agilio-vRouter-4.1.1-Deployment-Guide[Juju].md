@@ -20,7 +20,7 @@ This guide outlines the Juju-based deployment procedure of a hardware accelerate
 # 1) Setup Local Repo
 A local apt repo is required to host the contrail, ns-agilio and patched openstack packages.
 
-### 1. Patch Openstack Packages
+### 1.1) Patch Openstack Packages
 Agilio-vrouter requires the virtio-forwarder vnic_type to be present in the openstack components. The code changes are not currently upstreamed, and the touched packages need to be patched. 
 
 Two docker containerised build systems are provided to build the patched packages, the packages can be created by running:
@@ -29,7 +29,7 @@ Two docker containerised build systems are provided to build the patched package
 
 The patched-openstack-packages directory will contain the patched packages, these can be added to the local repo. 
 
-### 2. Move all packages to the repo directory
+### 1.2) Move all packages to the repo directory
 ```
 ## Find the contrail-networking-docker archive in contrail-cloud-docker_4.1.1.0-<build>-ocata_xenial.tgz(Available on the support site)
 
@@ -49,7 +49,7 @@ The patched-openstack-packages directory will contain the patched packages, thes
 # cp Netronome_R4.1.2_build_<build_nr>_Juju/debs/package_builder/patched-openstack-packages/*.deb .
 ```
 
-### 3. Create repo
+### 1.3) Create repo
 ```
 # apt install -y gnupg dpkg-sig rng-tools reprepro apache2
 # gpg --gen-key
@@ -84,7 +84,7 @@ EOF
 ```
 
 # 2) Setup and Configure MAAS
-### 1. Setup a MAAS node
+## 2.1) Setup a MAAS node
 A maas cloud is used for the juju deployment, the knowledge to setup a maas node is therefore required to do a juju deployment of agilio-vrouter.
 The MAAS node can be a VM on the same network as the machines that will be provisioned for the Contrail cluster
 
@@ -103,15 +103,15 @@ maas-region apikey --username=admin > maas.admin.key
 maas login admin http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 ```
 
-### 2. Configure MAAS
+## 2.2) Configure MAAS
 
-1. Configure MAAS with UI:
+### Configure MAAS via GUI(http://<address of MAAS server>:5240/MAAS):
 
 * Import Ubuntu16.04 image from *Images* tab
 * Navigate to *Subnets* tab and create two separate subnets(mgmt and underlay)
 * Enable DHCP on the networks
 
-### Add custom commissioning script
+#### Add custom commissioning script
 The commissioning script *00-maas-01-dagilio* needs to be added to the MAAS node, this script should be executed before 00-maas-01-lshw as this script renames the nfp interfaces correctly.
 This script creates udev rules to rename the agilio interfaces to nfp_pX.
 
@@ -119,11 +119,6 @@ The script can be found at <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/Maas
 
 Uploaded by using the MAAS-GUI:
 - http://localhost:5240/MAAS/commissioning-scripts/add/
-
-
-### Commission Agilio machines
-- Navigate to MAAS settings and specify the commissioning kernel as hwe-16.04 kernel
-- Commission the machines with the Agilio *00-maas-01-dagilio* script selected
 
 ### Add nfp driver installation to curtin preseeds
 The Ubuntu-16.04-ga(kernel-4.4) does not have the nfp driver and it therefore needs to be installed by using the curtin preseeds script. The following line should be added to the late_commands in /etc/maas/preseeds/curtin_userdata:
@@ -147,6 +142,13 @@ The nodes can be added with MAAS-GUI or the cli. Ubuntu-16.04 (Xenial) is the on
 
 ### Specify vRouter deployment kernel
 Agilio vRouter 4.1.2 requires kernel GA-16.04 to deploy, navigate to the Agilio nodes in the MAAS GUI and configure the deployment kernel per node to GA.
+
+
+
+## 2.3) Commission Agilio machines
+- Navigate to MAAS settings and specify the commissioning kernel as hwe-16.04 kernel
+- Commission the machines with the Agilio *00-maas-01-dagilio* script selected
+
 
 # 3) Setup and Configure Juju
 ## 3.1) Bootstrap juju controller
