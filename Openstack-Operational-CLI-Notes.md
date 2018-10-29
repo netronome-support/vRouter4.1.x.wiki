@@ -1,6 +1,7 @@
 * Create a flavor
 ```
 openstack flavor create --ram 8192 --disk 8 --vcpus 5 $FLAVOR
+
 # add backing memory for virtio-forwarder support
 openstack flavor set --property hw:mem_page_size=2048 $FLAVOR
 OR
