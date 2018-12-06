@@ -139,7 +139,7 @@ netronome_01_driver_add_target: curtin in-target -- bash -c ''[[ "$(lspci -Dnnd 
 The nodes can be added with MAAS-GUI or the cli. Ubuntu-16.04 (Xenial) is the only OS supported by agilio-vrouter deployed with Juju. The Xenial images should therefore be imported to MAAS.
 
 ### Create accelerate-compute kernel-parameter tags
-- The following kernel command line options are required by agilio-vrouter, The hugepages for the virtio-forwarder and iommu enablement for the SR-IOV passthrough. This should be done in MAAS by adding a tag with the required kernel options using the following command:
+- The following kernel command line options are required by agilio-vrouter, The hugepages for the virtio-forwarder and iommu enablement for the SR-IOV passthrough. This should be done in MAAS by adding a tag with the required kernel options using the following command(Hint: Log into MAAS first as detailed in *2.1*):
 
 ```maas <profile_name> tags create name='<tag_name>' comment='<a_comment>' kernel_opts='intel_iommu=on iommu=pt default_hugepagesz=2M hugepagesz=2M hugepages=<nr_hugepages>'```
 
