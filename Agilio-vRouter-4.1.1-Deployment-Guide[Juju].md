@@ -129,6 +129,7 @@ netronome_01_driver_add_target: curtin in-target -- bash -c ''[[ "$(lspci -Dnnd 
 
 ### Add local repo to MAAS
 Add the repository created in section 1 to MAAS under http://localhost:5240/MAAS/#/settings/repositories and enable it.
+
 ![repo](https://github.com/netronome-support/vRouter4.1.x/blob/master/images/vrouter_repo.PNG)
 
 ### Add nodes to the maas environment
