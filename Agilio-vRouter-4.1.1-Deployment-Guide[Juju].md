@@ -128,7 +128,7 @@ netronome_01_driver_add_target: curtin in-target -- bash -c ''[[ "$(lspci -Dnnd 
 ```
 
 ### Add local repo to MAAS
-The agilio-nfp-driver-dkms and agilio-nic-firmware packages needs to be in the local apt repo and the repo needs to be added on the maas node, i.e. under http://localhost:5240/MAAS/#/settings/repositories add a repository and enable it.
+Add the repository created in section 1 to MAAS under http://localhost:5240/MAAS/#/settings/repositories and enable it.
 
 ### Add nodes to the maas environment
 The nodes can be added with MAAS-GUI or the cli. Ubuntu-16.04 (Xenial) is the only OS supported by agilio-vrouter deployed with Juju. The Xenial images should therefore be imported to MAAS.
