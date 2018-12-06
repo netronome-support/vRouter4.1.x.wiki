@@ -53,7 +53,7 @@ The patched-openstack-packages directory will contain the patched packages, thes
 ```
 # apt install -y gnupg dpkg-sig rng-tools reprepro apache2
 # gpg --gen-key
-# gpg --armor --output packages.linux-admins.key --export
+# gpg --armor --output vrouter_repo.key --export
 
 # mkdir -p ubuntu/conf
 # cd ubuntu/conf
@@ -128,9 +128,12 @@ netronome_01_driver_add_target: curtin in-target -- bash -c ''[[ "$(lspci -Dnnd 
 ```
 
 ### Add local repo to MAAS
-Add the repository created in section 1 to MAAS under http://localhost:5240/MAAS/#/settings/repositories and enable it.
+- Add the repository created in section 1 to MAAS under http://localhost:5240/MAAS/#/settings/repositories
+- Add the public GPG key generated and exported to "vrouter_repo.key"
+- Add "xenial" to Distributions "main" to Components as indicated in the figure below
+- Save and enable the repository.
 
-![repo](https://github.com/netronome-support/vRouter4.1.x/blob/master/images/vrouter_repo.PNG)
+![repo](https://github.com/netronome-support/vRouter4.1.x/blob/master/images/vrouter_repo2.PNG)
 
 ### Add nodes to the maas environment
 The nodes can be added with MAAS-GUI or the cli. Ubuntu-16.04 (Xenial) is the only OS supported by agilio-vrouter deployed with Juju. The Xenial images should therefore be imported to MAAS.
