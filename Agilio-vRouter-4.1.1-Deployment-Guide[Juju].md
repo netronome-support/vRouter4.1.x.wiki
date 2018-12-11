@@ -158,7 +158,7 @@ Agilio vRouter 4.1.2 requires kernel GA-16.04 to deploy, navigate to the Agilio 
 # 3) Setup and Configure Juju
 ## 3.1) Bootstrap juju controller
 
-The juju controller can only be added once it has been commissioned by MAAS.
+Add the juju controller to MAAS and commission the machine. Add the "juju" tag to the machine in MAAS.
 
 1. Add a maas cloud for juju:
 - juju add-cloud mymaas (select maas and enter the maas API url)
