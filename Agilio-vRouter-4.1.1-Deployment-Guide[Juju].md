@@ -171,6 +171,8 @@ Execute the following on the MAAS server:
 
 ## 3.2) Juju charms
 
+The steps to follow detail the downloading and patching of the openstack and contrail charms, to be executed on the *MAAS server*.
+
 ### contrail charm
 Pull contrail charm
 ```git clone https://github.com/Juniper/contrail-charms```
