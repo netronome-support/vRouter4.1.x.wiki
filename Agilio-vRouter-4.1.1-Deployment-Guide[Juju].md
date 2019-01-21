@@ -162,7 +162,7 @@ Add the machine to be used as the juju controller to MAAS and commission the mac
 
 Execute the following on the MAAS server:
 1. Add a maas cloud for juju:
-- juju add-cloud mymaas (select maas and enter the maas API url)
+- juju add-cloud mymaas (select maas and enter the maas API url e.g. http://172.26.1.143:5240/MAAS/)
 - juju add-credential mymaas (admin and maas.admin.key)
 
 2. Bootstrap the juju controller:
