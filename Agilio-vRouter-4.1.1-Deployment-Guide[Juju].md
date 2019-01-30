@@ -21,13 +21,7 @@ This guide outlines the Juju-based deployment procedure of a hardware accelerate
 A local apt repo is required to host the contrail, ns-agilio and patched openstack packages.
 
 ### 1.1) Patch Openstack Packages
-Agilio-vrouter requires the virtio-forwarder vnic_type to be present in the openstack components. The code changes are not currently upstreamed, and the touched packages need to be patched. 
-
-Two docker containerised build systems are provided to build the patched packages, the packages can be created by running:
-- cd <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/debs/package_builder
-- ./create-openstack-packages.sh
-
-The patched-openstack-packages directory will contain the patched packages, these can be added to the local repo. 
+Agilio-vrouter requires the virtio-forwarder vnic_type to be present in the openstack components. The code changes are not currently upstreamed, and the applicable packages need to be patched locally - Two docker containerised build systems are provided to build the patched packages.
 
 ### 1.2) Move all packages to the repo directory
 ```
@@ -41,11 +35,13 @@ The patched-openstack-packages directory will contain the patched packages, thes
 # for i in $(ls *.tgz); do tar -xzf $i; rm $i; done
 
 ## Add Netronome packages in /var/www/html
-# cd /var/www/html/
 # tar -xvf Netronome_R4.1.2_build_<build_nr>_Juju.tar
-# cp Netronome_R4.1.2_build_<build_nr>_Juju/debs/netronome-debs/*.deb .
+# cp Netronome_R4.1.2_build_<build_nr>_Juju/debs/netronome-debs/*.deb /var/www/html/
 
 ## Add patched openstack packages created in step 1 to /var/www/html
+# cd <path_to>/Netronome_R4.1.2_build_<build_nr>_Juju/debs/package_builder
+# apt-get -y install docker docker.io
+# ./create-openstack-packages.sh ##this will build patched packages
 # cp Netronome_R4.1.2_build_<build_nr>_Juju/debs/package_builder/patched-openstack-packages/*.deb .
 ```
 
@@ -55,6 +51,7 @@ The patched-openstack-packages directory will contain the patched packages, thes
 # gpg --gen-key
 # gpg --armor --output vrouter_repo.key --export
 
+# cd /var/www/html/
 # mkdir -p ubuntu/conf
 # cd ubuntu/conf
  
