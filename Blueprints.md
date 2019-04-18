@@ -43,9 +43,12 @@ This blueprint will primarily describe item #1 above.  The structure of
 items #2 and #3 above will, by nature,  be specific to the hardware
 employed to accelerate vRouter.  Item #4 will have its own blueprint,
 although this document will outline its purpose and place.  The
-following figure highlights the basics of this design.
+following two figures highlight the basics of this design.
+
+![High-level Architectural Overview](https://github.com/netronome-support/vRouter4.1.x/blob/master/images/vrouter%20architecture.png)
 
 ![Accelerated vRouter Architecture](https://github.com/netronome-support/vRouter4.1.x/blob/master/images/vr-arch.png)
+
 The goal is of this design is to allow the SmartNIC to handle most of
 the traffic forwarding on the compute node without requiring the
 SmartNIC to handle all of it.  A SmartNIC is usually able to DMA packets
