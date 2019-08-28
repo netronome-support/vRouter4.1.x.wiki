@@ -24,6 +24,9 @@ openstack port create --network $NETWORK --vnic-type direct $PORT_NAME
 
 # SRIOV virtio-forwarder
 openstack port create --network $NETWORK --vnic-type virtio-forwarder $PORT_NAME
+
+# TAP
+openstack port create --network $NETWORK --vnic-type normal $PORT_NAME
 ```
 
 * Create a VM
